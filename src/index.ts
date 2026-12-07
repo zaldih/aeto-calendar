@@ -7,7 +7,7 @@ import { CalendarService } from "./calendar/calendar.service";
 import { MainController } from "./main.controller";
 import { NotificationsService } from "./notifications/notifications.service";
 
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 checkPrerequirements();
 const mainController = getController();

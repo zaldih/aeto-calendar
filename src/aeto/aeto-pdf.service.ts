@@ -1,5 +1,5 @@
 import { readFileSync } from "fs";
-import pdfParse from "pdf-parse";
+import { PDFParse } from "pdf-parse";
 
 import { MONTH } from "../shared/months.constant";
 import { AETOEvent } from "./aeto.interface";
@@ -7,9 +7,14 @@ import { AETOEvent } from "./aeto.interface";
 export class AetoPdfService {
   constructor() {}
 
-  getPdfText(pdfPath: string): Promise<string> {
-    const buffer = readFileSync(pdfPath);
-    return pdfParse(buffer).then((data) => data.text);
+  async getPdfText(pdfPath: string): Promise<string> {
+    const parser = new PDFParse({ data: readFileSync(pdfPath) });
+    try {
+      const result = await parser.getText();
+      return result.text;
+    } finally {
+      await parser.destroy();
+    }
   }
 
   cleanPdfText(text: string): string[] {
